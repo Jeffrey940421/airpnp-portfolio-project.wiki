@@ -3,10 +3,11 @@ The endpoint for booking editing is the most challenging part in the project. Th
 
 2. The code logic that I proud of the most
 In the endpoint for booking editing, I was required to check if the updated start and end dates conflict with existing bookings for the specific spot. To avoid expensive multiple queries, I designed this query logic to retrieve the booking that needs to be edited while getting all the bookings that are associated with the same spot.
-`const booking = await Booking.findByPk(bookingId, {
-
-    include: {
-      model: Spot,
-      include: Booking
-    }
-  });`
+`const booking = await Booking.findByPk(bookingId, {`
+`  include: {`
+`    model: Spot,`
+`    include: Booking`
+`  }`
+`});`
+      
+    
