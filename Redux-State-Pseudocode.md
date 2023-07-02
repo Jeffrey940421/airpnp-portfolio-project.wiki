@@ -8,31 +8,62 @@ store = {
       email,
       username
     }
-  }
+    spots: set(id),
+    reviews: set(id),
+  },
   spot: {
-    spotList: {
-      id: {
-        spot,
-        ownderId,
-        address,
-        city,
-        state,
-        country,
-        lat,
-        lng,
-        name,
-        description,
-        price,
-        createdAt,
-        updatedAt,
-        avgRating,
-        previewImage,
-        // properties below are only loaded when clicked into spot detail page
-        spotImages: { 
+    id: {
+      id,
+      ownderId,
+      address,
+      city,
+      state,
+      country,
+      lat,
+      lng,
+      name,
+      description,
+      price,
+      avgRating,
+      previewImage,
+      createdAt,
+      updatedAt,
+      reviews: set(id),
+      SpotImages: {
+        id: {
           id,
           url,
           preview
         }
+      }
+      Owner: {
+        id,
+        firstName,
+        lastName
+      }     
     },
+  },
+  reviews: {
+    id: {
+      id,
+      userId,
+      spotId,
+      review,
+      stars,
+      createdAt,
+      updatedAt,
+      User: {
+        id,
+        firstName,
+        lastName
+      }
+      ReviewImages: {
+        id: {
+          id,
+          url
+        }
+      }
+    }
+  }
 }
 ```
