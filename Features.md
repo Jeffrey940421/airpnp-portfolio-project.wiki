@@ -62,6 +62,8 @@
 ## Navigation Bar
 * Shows user avatar on the dropdown menu button
 * Shows more options in the dropdown menu to allow logged-in users to manage their trips and reservations
+* Shows a search box to search spots in specific country/state/city or with specific keyword in name/description
+* Shows a floating filter button which allows user to filter/order the spots by price, latitude, longitude, popularity, and/or rating
 ## Spot Detail Page
 * Allows user to reserve the spot by providing the check-in and check-out dates through 2 input box and an interactive range picker calendar
 * Shows total cost of the stay after the check-in and check-out dates selection
