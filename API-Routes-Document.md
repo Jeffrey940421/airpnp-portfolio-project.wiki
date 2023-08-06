@@ -1478,6 +1478,7 @@ Delete an existing booking.
       "message": "Cannot delete an ongoing or completed booking"
     }
     ```
+
 * Error response: Booking does not belong to the current user or is not associated with a spot owned by the current user
   * Status Code: 403
   * Headers:
@@ -1540,6 +1541,81 @@ Delete an existing image for a Spot.
     {
       "title": "Forbidden",
       "message": "Cannot edit the spot that does not belong to the current user"
+    }
+    ```
+
+### Edit a Spot Image
+
+Edit an existing image for a Spot.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/spot-images/:imageId
+  * Body: 
+
+    ```json
+    {
+      "preview": true
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "spotId": 2,
+      "url": "image url",
+      "preview": false,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error response: Couldn't find a Spot Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Not Found",
+      "message": "Spot Image couldn't be found"
+    }
+    ```
+
+* Error response: Spot does not belong to the current user
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Forbidden",
+      "message": "Cannot edit the spot that does not belong to the current user"
+    }
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Bad request",
+      "message": "Bad request",
+      "errors": {
+        "preview": "Preview must be boolean"
+      }
     }
     ```
 
